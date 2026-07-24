@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "GA4 HUD Extension",
+  "description": "Injects GA4 tracking and shows a terminal HUD with real-time event counts.",
+  "version": "1.0.0",
+  "permissions": ["scripting", "storage", "activeTab"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["contentScript.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
